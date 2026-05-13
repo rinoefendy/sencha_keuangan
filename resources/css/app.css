@@ -1,0 +1,1568 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Keuangan Sencha — tema dashboard gelap + aksen biru elektrik (KPI, kartu, chart-ready) */
+:root {
+    --billing-bg: #05080f;
+    --billing-bg-elevated: #0a101c;
+    --billing-card: rgba(12, 18, 32, 0.92);
+    --billing-card-border: rgba(56, 189, 248, 0.14);
+    --billing-text: #f4f7fb;
+    --billing-muted: #8a9bb0;
+    --billing-primary: #38bdf8;
+    --billing-secondary: #2563eb;
+    --billing-accent-deep: #1d4ed8;
+    --billing-border: rgba(148, 163, 184, 0.1);
+    --billing-glow: rgba(56, 189, 248, 0.55);
+    --billing-glow-soft: rgba(37, 99, 235, 0.25);
+    --color-success: #22d3a3;
+    --color-danger: #fb7185;
+    --color-warning: #fbbf24;
+    --sidebar-width: 17.5rem;
+    --topbar-height: 4rem;
+}
+
+.sencha-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Outfit', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--billing-text);
+    background-color: var(--billing-bg);
+    background-image:
+        radial-gradient(ellipse 120% 80% at 10% -10%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(ellipse 90% 70% at 95% 15%, rgba(37, 99, 235, 0.12), transparent 38%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(29, 78, 216, 0.08), transparent 45%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+.text-muted {
+    color: var(--billing-muted) !important;
+}
+
+/* Topbar */
+.sencha-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: var(--topbar-height);
+    background: rgba(5, 8, 15, 0.78);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    border-bottom: 1px solid var(--billing-card-border);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.04) inset,
+        0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.sencha-topbar-inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    max-width: 100%;
+    min-height: var(--topbar-height);
+    padding: 0.55rem 1.25rem;
+}
+
+.sencha-topbar-settings {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem 0.85rem;
+    flex-wrap: wrap;
+    padding-left: 0.35rem;
+    border-left: 1px solid var(--billing-border);
+}
+
+.sencha-topbar-settings-label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--billing-muted);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.sencha-topbar-settings-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+}
+
+.sencha-topbar-settings-link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--billing-muted);
+    text-decoration: none;
+    padding: 0.38rem 0.72rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.sencha-topbar-settings-link:hover {
+    color: var(--billing-text);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.sencha-topbar-settings-link.is-active {
+    color: var(--billing-text);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(37, 99, 235, 0.1));
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow:
+        inset 3px 0 0 0 var(--billing-primary),
+        0 0 20px var(--billing-glow-soft);
+    padding-left: 0.6rem;
+}
+
+.sencha-topbar-brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #e0f2fe 0%, var(--billing-primary) 45%, var(--billing-secondary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
+}
+
+.sencha-topbar-brand:hover {
+    opacity: 0.92;
+    text-decoration: none;
+}
+
+.sencha-topbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sencha-topbar-link {
+    font-size: 0.875rem;
+    color: var(--billing-muted);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.sencha-topbar-link:hover {
+    color: var(--billing-text);
+}
+
+.sencha-topbar-logout {
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--billing-primary), var(--billing-secondary));
+    border: none;
+    padding: 0.45rem 1rem;
+    border-radius: 0.625rem;
+    cursor: pointer;
+    color: #fff;
+    box-shadow: 0 4px 14px var(--billing-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sencha-topbar-logout:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--billing-glow);
+}
+
+.sencha-inline-form {
+    display: inline;
+}
+
+/* Shell + sidebar */
+.sencha-shell {
+    display: flex;
+    min-height: calc(100vh - var(--topbar-height));
+}
+
+.sencha-sidebar {
+    flex-shrink: 0;
+    width: var(--sidebar-width);
+    padding: 1.25rem 1rem;
+    background: rgba(5, 8, 15, 0.88);
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+    border-right: 1px solid var(--billing-card-border);
+    box-shadow: 4px 0 40px rgba(0, 0, 0, 0.35);
+}
+
+.sencha-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.sencha-sidebar-link {
+    display: block;
+    padding: 0.65rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--billing-muted);
+    text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+a.sencha-sidebar-link:hover {
+    color: var(--billing-text);
+    background: rgba(56, 189, 248, 0.08);
+    transform: translateX(4px);
+}
+
+a.sencha-sidebar-link.is-active {
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(37, 99, 235, 0.06), transparent);
+    border-left: 3px solid var(--billing-primary);
+    color: var(--billing-text);
+    font-weight: 600;
+    box-shadow: 0 0 24px var(--billing-glow-soft);
+}
+
+.sencha-sidebar-link.is-disabled {
+    color: var(--billing-muted);
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.sencha-sidebar-group-title {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--billing-muted);
+    margin: 1.1rem 0 0.4rem 0.15rem;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+.sencha-sidebar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.sencha-sidebar-link.sencha-sidebar-link-sub {
+    padding-left: 0.85rem;
+    font-size: 0.9rem;
+}
+
+.sencha-settings-tile {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sencha-settings-tile:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 24px var(--billing-glow-soft);
+    text-decoration: none;
+    color: inherit;
+}
+
+.sencha-sidebar-footnote {
+    margin-top: 1.5rem;
+    padding: 0 1rem;
+    font-size: 0.7rem;
+    line-height: 1.45;
+    color: var(--billing-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.sencha-main {
+    flex: 1;
+    min-width: 0;
+    padding: 1.5rem 1.75rem 2.5rem;
+}
+
+.sencha-settings-page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Sub-nav Pengaturan (desktop — tanpa strip horizontal foto2 di topbar) */
+.sencha-pengaturan-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.35rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.15rem;
+    border-bottom: 1px solid var(--billing-border);
+}
+
+.sencha-pengaturan-subnav-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--billing-muted);
+    text-decoration: none;
+    padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.sencha-pengaturan-subnav-link:hover {
+    color: var(--billing-text);
+}
+
+.sencha-pengaturan-subnav-link.is-active {
+    color: var(--billing-text);
+    border-bottom-color: var(--billing-primary);
+    text-shadow: 0 0 18px var(--billing-glow-soft);
+}
+
+.sencha-page-header {
+    margin-bottom: 1.25rem;
+}
+
+.sencha-page-heading-slot .sencha-header-row,
+.sencha-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.sencha-header-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--billing-text);
+    letter-spacing: -0.02em;
+}
+
+.sencha-breadcrumb {
+    font-size: 0.8125rem;
+    color: var(--billing-muted);
+    margin-bottom: 0.25rem;
+}
+
+.sencha-breadcrumb-trail {
+    font-size: 0.8125rem;
+    color: var(--billing-muted);
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.sencha-breadcrumb-sep {
+    margin: 0 0.35rem;
+    color: var(--billing-muted);
+    user-select: none;
+}
+
+.sencha-breadcrumb-link {
+    color: var(--billing-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.sencha-breadcrumb-link:hover {
+    text-decoration: underline;
+}
+
+.sencha-breadcrumb-current {
+    color: var(--billing-text);
+    font-weight: 600;
+}
+
+.sencha-content {
+    min-width: 0;
+}
+
+.sencha-module-note {
+    border-style: dashed !important;
+    border-width: 2px !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
+    background: rgba(56, 189, 248, 0.06) !important;
+    box-shadow: 0 0 24px var(--billing-glow-soft) !important;
+}
+
+.sencha-alert {
+    margin-bottom: 1rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--billing-card-border);
+    background: rgba(12, 18, 32, 0.75);
+    backdrop-filter: blur(8px);
+}
+
+.sencha-alert-success {
+    border-color: rgba(16, 185, 129, 0.35);
+    background: rgba(16, 185, 129, 0.12);
+    color: #6ee7b7;
+}
+
+.sencha-alert-danger {
+    border-color: rgba(244, 63, 94, 0.35);
+    background: rgba(244, 63, 94, 0.1);
+    color: #fda4af;
+}
+
+.sencha-alert-status {
+    border-color: rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.1);
+    color: #7dd3fc;
+}
+
+.sencha-alert-list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+}
+
+/* Kartu ringkasan / section (Billing card-3d feel) */
+.sencha-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+}
+
+.sencha-card {
+    background: var(--billing-card);
+    border: 1px solid var(--billing-card-border);
+    border-radius: 1.15rem;
+    padding: 1.35rem 1.5rem;
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.15),
+        0 18px 48px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sencha-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56, 189, 248, 0.28);
+    box-shadow:
+        0 8px 12px rgba(0, 0, 0, 0.2),
+        0 22px 56px rgba(0, 0, 0, 0.45),
+        0 0 32px var(--billing-glow-soft),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.sencha-summary-card .sencha-card-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--billing-muted);
+}
+
+.sencha-card-value {
+    margin: 0;
+    font-size: 1.95rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(105deg, #ffffff 0%, #e0f2fe 40%, var(--billing-primary) 120%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.15));
+}
+
+.sencha-card-hint {
+    margin: 0.5rem 0 0;
+    font-size: 0.8125rem;
+}
+
+.sencha-section-card .sencha-section-title {
+    margin: 0 0 0.85rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--billing-text);
+}
+
+.sencha-lead {
+    margin: 0 0 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+}
+
+.sencha-section-card ul.sencha-steps-list {
+    list-style: disc;
+}
+
+.sencha-body .sencha-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--billing-card-border);
+    border-radius: 0.85rem;
+    background: rgba(8, 12, 22, 0.55);
+}
+
+/* Tombol — primary: gradien elektrik; secondary: outline gelap */
+.sencha-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    border: 1px solid var(--billing-card-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--billing-text);
+    cursor: pointer;
+}
+
+.sencha-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.08);
+    box-shadow: 0 0 20px var(--billing-glow-soft);
+    color: var(--billing-text);
+}
+
+.sencha-btn-primary {
+    background: linear-gradient(135deg, var(--billing-primary) 0%, var(--billing-secondary) 55%, var(--billing-accent-deep) 100%);
+    color: #fff;
+    box-shadow: 0 4px 20px var(--billing-glow), 0 0 24px var(--billing-glow-soft);
+    border: none;
+    cursor: pointer;
+}
+
+.sencha-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px var(--billing-glow), 0 0 36px rgba(56, 189, 248, 0.35);
+    color: #fff;
+}
+
+.sencha-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--billing-primary);
+    text-decoration: none;
+}
+
+.sencha-link:hover {
+    text-decoration: underline;
+    color: #7dd3fc;
+}
+
+.sencha-link-danger {
+    color: #fb7185;
+}
+
+.sencha-link-danger:hover {
+    color: #fda4af;
+}
+
+/* Checkbox "Akun aktif": ✓ hijau jika aktif, ✕ merah jika tidak */
+.sencha-account-active-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sencha-account-active-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.sencha-account-active-ui {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    flex-shrink: 0;
+    border-radius: 0.25rem;
+    border: 1px solid var(--billing-border);
+    background: rgba(15, 23, 42, 0.65);
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1;
+    font-family: system-ui, 'Segoe UI', sans-serif;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sencha-account-active-ui::after {
+    display: block;
+    line-height: 1;
+}
+
+.sencha-account-active-input:checked + .sencha-account-active-ui::after {
+    content: '\2713';
+    color: var(--color-success);
+}
+
+.sencha-account-active-input:not(:checked) + .sencha-account-active-ui::after {
+    content: '\2715';
+    color: var(--color-danger);
+}
+
+.sencha-account-active-input:focus-visible + .sencha-account-active-ui {
+    outline: 2px solid var(--billing-primary);
+    outline-offset: 2px;
+}
+
+.sencha-account-active-label:hover .sencha-account-active-ui {
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+/* Indikator aktif di tabel / header (kotak + icon) */
+.sencha-account-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    border-radius: 0.25rem;
+    border: 1px solid var(--billing-border);
+    background: rgba(15, 23, 42, 0.65);
+    font-size: 0.65rem;
+    font-weight: 800;
+    line-height: 1;
+    font-family: system-ui, 'Segoe UI', sans-serif;
+    vertical-align: middle;
+}
+
+.sencha-account-status::after {
+    display: block;
+    line-height: 1;
+}
+
+.sencha-account-status.is-active::after {
+    content: '\2713';
+    color: var(--color-success);
+}
+
+.sencha-account-status.is-inactive::after {
+    content: '\2715';
+    color: var(--color-danger);
+}
+
+.sencha-account-name-link {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sencha-account-name-link:hover {
+    color: var(--billing-primary);
+    text-decoration: underline;
+}
+
+/* Samakan tabel & utilitas Tailwind di area aplikasi */
+.sencha-body .sencha-table-wrap thead.bg-gray-50 {
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.sencha-body .sencha-table-wrap tbody.bg-white {
+    background: transparent !important;
+}
+
+.sencha-body .sencha-table-wrap .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--billing-border) !important;
+}
+
+.sencha-body .sencha-table-wrap .text-gray-700 {
+    color: var(--billing-muted) !important;
+}
+
+.sencha-body .sencha-table-wrap .text-gray-900 {
+    color: var(--billing-text) !important;
+}
+
+.sencha-body .sencha-table-wrap .text-gray-600 {
+    color: var(--billing-muted) !important;
+}
+
+.sencha-body .sencha-table-wrap .text-gray-500 {
+    color: #64748b !important;
+}
+
+.sencha-body .sencha-table-wrap tbody tr:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.sencha-body .text-gray-600 {
+    color: var(--billing-muted) !important;
+}
+
+.sencha-body input.border-gray-300,
+.sencha-body textarea.border-gray-300,
+.sencha-body select.border-gray-300 {
+    background: rgba(8, 12, 22, 0.75) !important;
+    color: var(--billing-text) !important;
+    border-color: var(--billing-card-border) !important;
+}
+
+.sencha-body input:focus,
+.sencha-body textarea:focus,
+.sencha-body select:focus {
+    border-color: var(--billing-primary) !important;
+    --tw-ring-color: rgba(56, 189, 248, 0.35);
+}
+
+.sencha-body label.block.text-sm,
+.sencha-body .text-gray-700 {
+    color: #cbd5e1 !important;
+}
+
+.sencha-body .text-xs.text-gray-500,
+.sencha-body p.text-xs.text-gray-500 {
+    color: #64748b !important;
+}
+
+.sencha-body .text-green-700 {
+    color: #34d399 !important;
+}
+
+.sencha-body button.inline-flex.items-center.px-4.py-2.bg-white.border-gray-300 {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #e2e8f0 !important;
+    border-color: var(--billing-border) !important;
+}
+
+.sencha-body button.inline-flex.items-center.px-4.py-2.bg-white.border-gray-300:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Pagination Tailwind */
+.sencha-body nav[role="navigation"] a,
+.sencha-body nav[role="navigation"] span {
+    border-color: var(--billing-border) !important;
+    color: var(--billing-muted) !important;
+    background: rgba(30, 41, 59, 0.5) !important;
+}
+
+.sencha-body nav[role="navigation"] span[aria-current="page"] span {
+    background: linear-gradient(135deg, var(--billing-primary), var(--billing-secondary)) !important;
+    color: #fff !important;
+}
+
+/* Halaman tamu (login / register) — nuansa Billing */
+.sencha-guest-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(1rem, env(safe-area-inset-top, 0)) max(1rem, env(safe-area-inset-right, 0))
+        max(1rem, env(safe-area-inset-bottom, 0)) max(1rem, env(safe-area-inset-left, 0));
+    font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--billing-text);
+    background-color: var(--billing-bg);
+    background-image:
+        radial-gradient(ellipse 120% 80% at 10% -10%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(ellipse 90% 70% at 95% 15%, rgba(37, 99, 235, 0.14), transparent 38%);
+    background-attachment: fixed;
+}
+
+.sencha-guest-inner {
+    width: 100%;
+    max-width: 26rem;
+}
+
+.sencha-guest-logo {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.sencha-guest-panel {
+    background: rgba(12, 18, 32, 0.82);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    border-radius: 1.5rem;
+    border: 1px solid var(--billing-card-border);
+    padding: 2rem 1.75rem;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        0 0 40px var(--billing-glow-soft),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.sencha-guest-panel label,
+.sencha-guest-panel .block.font-medium.text-gray-700 {
+    color: #cbd5e1 !important;
+}
+
+.sencha-guest-panel .text-gray-600 {
+    color: #94a3b8 !important;
+}
+
+.sencha-guest-panel a.text-indigo-600,
+.sencha-guest-panel a {
+    color: var(--billing-primary);
+}
+
+.sencha-guest-panel a:hover {
+    color: #7dd3fc;
+}
+
+.sencha-guest-panel .text-indigo-600 {
+    color: var(--billing-primary) !important;
+}
+
+.sencha-guest-panel .text-red-600 {
+    color: #fb7185 !important;
+}
+
+.sencha-body ul.text-red-600,
+.sencha-body .text-red-600 {
+    color: #fb7185 !important;
+}
+
+/* Halaman Keuangan — layout desktop (selaras tema gelap aplikasi) */
+.sencha-keuangan-desktop {
+    max-width: 72rem;
+}
+
+.sencha-keuangan-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.sencha-keuangan-pill {
+    border: 1px solid var(--billing-card-border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--billing-muted);
+    padding: 0.42rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition:
+        color 0.15s ease,
+        border-color 0.15s ease,
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.sencha-keuangan-pill:hover {
+    color: var(--billing-text);
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 16px var(--billing-glow-soft);
+}
+
+.sencha-keuangan-pills-bar {
+    padding-top: 0.15rem;
+}
+
+.sencha-keuangan-pill.is-active {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--billing-primary) 0%, var(--billing-secondary) 50%, var(--billing-accent-deep) 100%);
+    box-shadow: 0 4px 20px var(--billing-glow), 0 0 28px var(--billing-glow-soft);
+}
+
+.sencha-keuangan-pill.is-active:hover {
+    color: #fff;
+    filter: brightness(1.06);
+}
+
+.sencha-summary-card .sencha-keuangan-balance {
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: #f8fafc;
+    color: #f8fafc;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+}
+
+.sencha-keuangan-stat-list {
+    border-top: 1px solid var(--billing-border);
+}
+
+.sencha-keuangan-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--billing-border);
+}
+
+.sencha-keuangan-stat-row:last-child {
+    border-bottom: none;
+}
+
+.sencha-keuangan-stat-val {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.sencha-keuangan-stat-val--in {
+    color: var(--color-success);
+}
+
+.sencha-keuangan-stat-val--out {
+    color: var(--color-danger);
+}
+
+/* Aksi cepat: desktop ringan di alur; mobile bar tetap + aman area jempol */
+.sencha-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+button.sencha-quick-actions__btn {
+    margin: 0;
+    font: inherit;
+    cursor: pointer;
+    appearance: none;
+}
+
+.sencha-quick-actions__btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--billing-card-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--billing-text);
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sencha-quick-actions__btn:hover {
+    border-color: rgba(148, 163, 184, 0.25);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.2);
+    color: var(--billing-text);
+}
+
+.sencha-quick-actions__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.55rem;
+}
+
+.sencha-quick-actions__icon--in {
+    color: #34d399;
+    background: rgba(52, 211, 153, 0.14);
+}
+
+.sencha-quick-actions__icon--out {
+    color: #fb7185;
+    background: rgba(251, 113, 133, 0.12);
+}
+
+.sencha-quick-actions__icon--xfer {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.14);
+}
+
+.sencha-quick-actions__btn:hover .sencha-quick-actions__icon--in {
+    color: #6ee7b7;
+    background: rgba(52, 211, 153, 0.24);
+}
+
+.sencha-quick-actions__btn:hover .sencha-quick-actions__icon--out {
+    color: #fda4af;
+    background: rgba(251, 113, 133, 0.2);
+}
+
+.sencha-quick-actions__btn:hover .sencha-quick-actions__icon--xfer {
+    color: #fcd34d;
+    background: rgba(251, 191, 36, 0.24);
+}
+
+@media (min-width: 768px) {
+    .sencha-quick-actions {
+        max-width: 38rem;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.sencha-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.sencha-modal-card {
+    width: 100%;
+    max-width: 22rem;
+    padding: 1.25rem 1.35rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--billing-card-border);
+    background: var(--billing-card);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+.sencha-modal-account-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-height: min(50vh, 18rem);
+    overflow-y: auto;
+}
+
+.sencha-modal-account-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--billing-card-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--billing-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sencha-modal-account-btn:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.1);
+}
+
+.sencha-entri-panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.sencha-entri-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.sencha-field-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--billing-muted);
+    margin-bottom: 0.35rem;
+}
+
+.sencha-field-input {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--billing-card-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--billing-text);
+    font-size: 0.875rem;
+}
+
+select.sencha-field-input {
+    color-scheme: dark;
+    background-color: rgba(15, 23, 42, 0.96);
+    color: #f1f5f9;
+}
+
+select.sencha-field-input option {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+select.sencha-field-input option[value=""] {
+    color: #94a3b8;
+}
+
+.sencha-field-input:focus {
+    outline: none;
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+}
+
+.sencha-field-input--textarea {
+    min-height: 4.5rem;
+    resize: vertical;
+}
+
+.sencha-field-input--disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.sencha-entri-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.sencha-entri-error {
+    color: #fda4af;
+}
+
+/* Keuangan — Pendapatan kiri / Belanja kanan (desktop) */
+.sencha-flow-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--billing-border);
+}
+
+.sencha-flow-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+.sencha-flow-col-title {
+    margin: 0 0 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--billing-muted);
+}
+
+.sencha-flow-col--in .sencha-flow-col-title {
+    color: #6ee7b7;
+}
+
+.sencha-flow-col--out .sencha-flow-col-title {
+    color: #fda4af;
+}
+
+.sencha-flow-col .sencha-keuangan-stat-list {
+    border-top: none;
+}
+
+@media (min-width: 768px) {
+    .sencha-flow-split {
+        grid-template-columns: 1fr 1fr;
+        gap: 0 1.5rem;
+    }
+
+    .sencha-flow-col--in {
+        padding-right: 1.5rem;
+        border-right: 1px solid var(--billing-border);
+    }
+
+    .sencha-flow-col--out {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .sencha-flow-col--in {
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--billing-border);
+    }
+}
+
+.sencha-keuangan-kpi {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+/* Dashboard — KPI, aksi cepat, aktivitas */
+.sencha-dash-kpi {
+    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+}
+
+@media (min-width: 1100px) {
+    .sencha-dash-kpi {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.sencha-dash-kpi .sencha-dash-kpi-card .sencha-card-title {
+    letter-spacing: 0.04em;
+}
+
+.sencha-dash-kpi-value--in {
+    background: linear-gradient(105deg, #d1fae5, #34d399, #6ee7b7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.2));
+}
+
+.sencha-dash-kpi-value--out {
+    background: linear-gradient(105deg, #fecdd3, #fb7185);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 12px rgba(251, 113, 133, 0.2));
+}
+
+.sencha-dash-budget-card .sencha-card-title {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 1rem;
+}
+
+.sencha-dash-budget-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.sencha-dash-donut-wrap {
+    position: relative;
+    width: 5.35rem;
+    height: 5.35rem;
+    flex-shrink: 0;
+}
+
+.sencha-dash-donut-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        from -90deg,
+        var(--billing-primary) calc(var(--dash-pct, 0) * 1%),
+        rgba(148, 163, 184, 0.18) 0
+    );
+    box-shadow: 0 0 20px var(--billing-glow-soft);
+}
+
+.sencha-dash-donut-hole {
+    position: absolute;
+    inset: 18%;
+    border-radius: 50%;
+    background: rgba(8, 12, 22, 0.92);
+    border: 1px solid var(--billing-card-border);
+    z-index: 1;
+}
+
+.sencha-dash-donut-pct {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--billing-text);
+    letter-spacing: -0.02em;
+}
+
+.sencha-dash-budget-copy {
+    flex: 1;
+    min-width: 10rem;
+}
+
+.sencha-dash-activity {
+    padding-bottom: 1.25rem;
+}
+
+.sencha-dash-activity-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--billing-card-border);
+}
+
+.sencha-dash-activity-group-title {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--billing-muted);
+}
+
+.sencha-dash-activity-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sencha-dash-activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--billing-border);
+}
+
+.sencha-dash-activity-item:last-child {
+    border-bottom: none;
+}
+
+.sencha-dash-activity-icon {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.65rem;
+    display: grid;
+    place-items: center;
+    margin-top: 0.1rem;
+}
+
+.sencha-dash-activity-icon.is-in {
+    background: rgba(34, 211, 163, 0.12);
+    color: var(--color-success);
+}
+
+.sencha-dash-activity-icon.is-out {
+    background: rgba(251, 113, 133, 0.12);
+    color: var(--color-danger);
+}
+
+.sencha-dash-activity-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.sencha-dash-activity-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--billing-text);
+}
+
+.sencha-dash-activity-sum {
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+    .sencha-shell {
+        flex-direction: column;
+    }
+
+    .sencha-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--billing-border);
+        padding: 1rem;
+    }
+
+    .sencha-sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    .sencha-sidebar-link {
+        padding: 0.45rem 0.75rem;
+    }
+
+    .sencha-sidebar-footnote {
+        display: none;
+    }
+
+    .sencha-main {
+        padding: 1rem;
+    }
+
+    .sencha-page--with-mobile-actions {
+        padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .sencha-quick-actions {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        margin-bottom: 0;
+        padding: 0.45rem 0.65rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+        gap: 0.4rem;
+        background: rgba(5, 8, 15, 0.94);
+        backdrop-filter: blur(16px) saturate(1.2);
+        -webkit-backdrop-filter: blur(16px) saturate(1.2);
+        border-top: 1px solid var(--billing-card-border);
+        box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.45);
+        justify-content: stretch;
+    }
+
+    .sencha-quick-actions__btn {
+        flex: 1;
+        min-width: 0;
+        flex-direction: column;
+        gap: 0.2rem;
+        min-height: 3.25rem;
+        padding: 0.4rem 0.25rem;
+        font-size: 0.7rem;
+        border-radius: 0.65rem;
+    }
+
+    .sencha-quick-actions__icon {
+        margin-bottom: 0.05rem;
+    }
+
+    .sencha-keuangan-pill {
+        min-height: 2.75rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .sencha-dash-budget-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.sencha-btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.sencha-entri-empty-cat {
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.55rem;
+    border: 1px dashed rgba(148, 163, 184, 0.25);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.sencha-category-add-form {
+    max-width: 48rem;
+}
+
+.sencha-category-add-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.sencha-category-two-col {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 767px) {
+    .sencha-category-two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sencha-category-tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sencha-category-tree-item + .sencha-category-tree-item {
+    margin-top: 0.85rem;
+}
+
+.sencha-category-tree-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.sencha-category-tree-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.sencha-category-subtree {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0 0 0 1rem;
+    border-left: 1px solid var(--billing-border);
+}
+
+.sencha-category-subtree .sencha-category-tree-row {
+    margin-top: 0.35rem;
+}
+
+.sencha-cat-peer-wrap {
+    max-width: 48rem;
+}
+
+.sencha-cat-peer-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.sencha-cat-peer-chip {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: rgba(56, 189, 248, 0.06);
+    color: var(--billing-text);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sencha-cat-peer-chip:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.12);
+}
+
+.sencha-cat-peer-chip-name {
+    font-weight: 600;
+}
+
+.sencha-cat-peer-chip-meta {
+    font-size: 0.68rem;
+    line-height: 1.25;
+}
+
+.sencha-cat-peer-chip--type-off {
+    display: none !important;
+}

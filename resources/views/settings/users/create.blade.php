@@ -1,0 +1,51 @@
+@php
+    use App\Models\User;
+@endphp
+<x-app-layout>
+    <x-slot name="header">
+        <x-sencha-settings-header>
+            <div class="sencha-header-row">
+                <h2 class="sencha-header-title">Tambah pengguna</h2>
+                <a href="{{ route('pengaturan.pengguna.index') }}" class="sencha-link">Kembali ke daftar</a>
+            </div>
+        </x-sencha-settings-header>
+    </x-slot>
+
+    <div class="sencha-card max-w-xl">
+        <form method="POST" action="{{ route('pengaturan.pengguna.store') }}" class="space-y-4">
+            @csrf
+            <div>
+                <x-input-label for="name" value="Nama" />
+                <x-text-input id="name" name="name" type="text" class="block mt-1 w-full" :value="old('name')" required autocomplete="name" />
+                <x-input-error :messages="$errors->get('name')" class="mt-2" />
+            </div>
+            <div>
+                <x-input-label for="email" value="Email" />
+                <x-text-input id="email" name="email" type="email" class="block mt-1 w-full" :value="old('email')" required autocomplete="username" />
+                <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            </div>
+            <div>
+                <x-input-label for="password" value="Kata sandi" />
+                <x-text-input id="password" name="password" type="password" class="block mt-1 w-full" required autocomplete="new-password" />
+                <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            </div>
+            <div>
+                <x-input-label for="password_confirmation" value="Ulangi kata sandi" />
+                <x-text-input id="password_confirmation" name="password_confirmation" type="password" class="block mt-1 w-full" required autocomplete="new-password" />
+            </div>
+            <div>
+                <x-input-label for="role" value="Peran" />
+                <select id="role" name="role" class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm block mt-1 w-full" required>
+                    <option value="{{ User::ROLE_USER }}" @selected(old('role', User::ROLE_USER) === User::ROLE_USER)>Pengguna</option>
+                    <option value="{{ User::ROLE_SUPERADMIN }}" @selected(old('role') === User::ROLE_SUPERADMIN)>Superadmin</option>
+                </select>
+                <x-input-error :messages="$errors->get('role')" class="mt-2" />
+                <p class="mt-1 text-xs text-gray-500">Superadmin dapat mengelola pengguna dan akses penuh; berikan hanya kepada orang yang Anda percaya.</p>
+            </div>
+            <div class="flex items-center gap-3 pt-2">
+                <x-primary-button>Simpan</x-primary-button>
+                <a href="{{ route('pengaturan.pengguna.index') }}" class="text-sm text-gray-600 hover:text-gray-900">Batal</a>
+            </div>
+        </form>
+    </div>
+</x-app-layout>
