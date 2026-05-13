@@ -23,15 +23,15 @@
     </p>
 
     <div class="sencha-card mb-6">
-        <h3 class="sencha-section-title mb-4">Tambah kategori</h3>
+        <h3 class="sencha-section-title mb-4" id="tambah-kategori">Tambah kategori</h3>
         <form action="{{ route('pengaturan.akun.categories.store', $account) }}" method="post" class="sencha-category-add-form">
             @csrf
             <div class="sencha-category-add-grid">
                 <div>
                     <label class="sencha-field-label" for="cat_type">Jenis</label>
                     <select id="cat_type" name="type" class="sencha-field-input" required>
-                        <option value="in" @selected(old('type') === 'in')>Pemasukan</option>
-                        <option value="out" @selected(old('type') === 'out')>Pengeluaran</option>
+                        <option value="in" @selected(old('type', $preType) === 'in')>Pemasukan</option>
+                        <option value="out" @selected(old('type', $preType) === 'out')>Pengeluaran</option>
                     </select>
                 </div>
                 <div>
@@ -50,7 +50,7 @@
                 </div>
                 <div>
                     <label class="sencha-field-label" for="cat_name">Nama</label>
-                    <input id="cat_name" type="text" name="name" class="sencha-field-input" value="{{ old('name') }}" maxlength="120" required placeholder="Contoh: Penjualan harian" />
+                    <input id="cat_name" type="text" name="name" class="sencha-field-input" value="{{ old('name', $preName) }}" maxlength="120" required placeholder="Contoh: Penjualan harian" />
                 </div>
                 <div>
                     <label class="sencha-field-label" for="cat_sort">Urutan</label>
@@ -95,6 +95,15 @@
     @push('scripts')
         <script>
             document.addEventListener('DOMContentLoaded', function () {
+                @if ($preType || $preName)
+                var formEl = document.getElementById('tambah-kategori');
+                if (formEl) {
+                    formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    var nameInput = document.getElementById('cat_name');
+                    if (nameInput && nameInput.value) setTimeout(function () { nameInput.focus(); }, 400);
+                }
+                @endif
+
                 var typeSel = document.getElementById('cat_type');
                 var parentSel = document.getElementById('cat_parent');
                 var nameInput = document.getElementById('cat_name');

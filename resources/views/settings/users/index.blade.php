@@ -16,6 +16,7 @@
                     <th scope="col" class="px-4 py-3 text-left font-medium text-gray-700">Email</th>
                     <th scope="col" class="px-4 py-3 text-left font-medium text-gray-700">Peran</th>
                     <th scope="col" class="px-4 py-3 text-left font-medium text-gray-700 hidden sm:table-cell">Terdaftar</th>
+                    <th scope="col" class="px-4 py-3"></th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200 bg-white">
@@ -31,6 +32,9 @@
                             @endif
                         </td>
                         <td class="px-4 py-3 text-gray-500 hidden sm:table-cell">{{ $user->created_at?->translatedFormat('d M Y') }}</td>
+                        <td class="px-4 py-3 text-right">
+                            <a href="{{ route('pengaturan.pengguna.edit', $user) }}" class="sencha-link text-xs">Edit</a>
+                        </td>
                     </tr>
                 @empty
                     <tr>
@@ -43,5 +47,5 @@
 
     {{ $users->links() }}
 
-    <p class="text-xs text-muted mb-0">Pengubahan dan penghapusan pengguna menyusul; sementara tambah pengguna tersedia untuk superadmin.</p>
+    <p class="text-xs text-muted mb-0">Penghapusan pengguna menyusul; superadmin dapat mengubah data dan kata sandi pengguna.</p>
 </x-app-layout>

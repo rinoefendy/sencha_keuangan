@@ -46,13 +46,20 @@ Route::middleware('auth')->group(function () {
             Route::get('/pengguna', [UserController::class, 'index'])->name('pengguna.index');
             Route::get('/pengguna/tambah', [UserController::class, 'create'])->name('pengguna.create');
             Route::post('/pengguna', [UserController::class, 'store'])->name('pengguna.store');
+            Route::get('/pengguna/{user}/edit', [UserController::class, 'edit'])->name('pengguna.edit');
+            Route::put('/pengguna/{user}', [UserController::class, 'update'])->name('pengguna.update');
         });
 
         Route::get('akun/transfer', [AccountTransferController::class, 'create'])->name('akun.transfer');
         Route::post('akun/transfer', [AccountTransferController::class, 'store'])->name('akun.transfer.store');
 
+        Route::post('akun/{account}/categories/peer-disclosure', [AccountCategoryController::class, 'storePeerDisclosure'])
+            ->name('akun.categories.peer-disclosure.store');
+        Route::delete('akun/{account}/categories/peer-disclosure', [AccountCategoryController::class, 'destroyPeerDisclosure'])
+            ->name('akun.categories.peer-disclosure.destroy');
+
         Route::resource('akun.categories', AccountCategoryController::class)
-            ->only(['index', 'store', 'destroy'])
+            ->only(['index', 'store', 'update', 'destroy'])
             ->parameters(['akun' => 'account']);
 
         Route::resource('akun', AccountController::class)

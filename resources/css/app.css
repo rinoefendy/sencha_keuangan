@@ -6,7 +6,7 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Keuangan Sencha — tema dashboard gelap + aksen biru elektrik (KPI, kartu, chart-ready) */
+/* Keuangan Sencha â€” tema dashboard gelap + aksen biru elektrik (KPI, kartu, chart-ready) */
 :root {
     --billing-bg: #05080f;
     --billing-bg-elevated: #0a101c;
@@ -292,7 +292,7 @@ a.sencha-sidebar-link.is-active {
     gap: 1rem;
 }
 
-/* Sub-nav Pengaturan (desktop — tanpa strip horizontal foto2 di topbar) */
+/* Sub-nav Pengaturan (desktop â€” tanpa strip horizontal foto2 di topbar) */
 .sencha-pengaturan-subnav {
     display: flex;
     flex-wrap: wrap;
@@ -505,7 +505,7 @@ a.sencha-sidebar-link.is-active {
     background: rgba(8, 12, 22, 0.55);
 }
 
-/* Tombol — primary: gradien elektrik; secondary: outline gelap */
+/* Tombol â€” primary: gradien elektrik; secondary: outline gelap */
 .sencha-btn {
     display: inline-flex;
     align-items: center;
@@ -565,7 +565,7 @@ a.sencha-sidebar-link.is-active {
     color: #fda4af;
 }
 
-/* Checkbox "Akun aktif": ✓ hijau jika aktif, ✕ merah jika tidak */
+/* Checkbox "Akun aktif": âœ“ hijau jika aktif, âœ• merah jika tidak */
 .sencha-account-active-label {
     position: relative;
     display: inline-flex;
@@ -761,7 +761,7 @@ a.sencha-sidebar-link.is-active {
     color: #fff !important;
 }
 
-/* Halaman tamu (login / register) — nuansa Billing */
+/* Halaman tamu (login / register) â€” nuansa Billing */
 .sencha-guest-body {
     min-height: 100vh;
     display: flex;
@@ -790,43 +790,79 @@ a.sencha-sidebar-link.is-active {
     margin-bottom: 1.5rem;
 }
 
+/* Kartu login/register: tema terang penuh di dalam halaman gelap â€” hindari â€œtumpukâ€
+   color-scheme / compositing antara body gelap dan <input> putih (teks samar di Chrome/Edge). */
 .sencha-guest-panel {
-    background: rgba(12, 18, 32, 0.82);
-    backdrop-filter: blur(20px) saturate(1.2);
-    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    isolation: isolate;
+    color-scheme: light;
+    background: #ffffff;
+    color: #0f172a;
     border-radius: 1.5rem;
-    border: 1px solid var(--billing-card-border);
+    border: 1px solid #e2e8f0;
     padding: 2rem 1.75rem;
-    box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.55),
-        0 0 40px var(--billing-glow-soft),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.28);
 }
 
 .sencha-guest-panel label,
 .sencha-guest-panel .block.font-medium.text-gray-700 {
-    color: #cbd5e1 !important;
+    color: #334155 !important;
 }
 
 .sencha-guest-panel .text-gray-600 {
-    color: #94a3b8 !important;
+    color: #475569 !important;
 }
 
 .sencha-guest-panel a.text-indigo-600,
 .sencha-guest-panel a {
-    color: var(--billing-primary);
+    color: #0284c7 !important;
 }
 
 .sencha-guest-panel a:hover {
-    color: #7dd3fc;
+    color: #0369a1 !important;
 }
 
 .sencha-guest-panel .text-indigo-600 {
-    color: var(--billing-primary) !important;
+    color: #0284c7 !important;
 }
 
 .sencha-guest-panel .text-red-600 {
-    color: #fb7185 !important;
+    color: #dc2626 !important;
+}
+
+.sencha-guest-panel .sencha-btn-primary {
+    --tw-ring-offset-color: #ffffff !important;
+}
+
+.sencha-guest-panel input:-webkit-autofill,
+.sencha-guest-panel input:-webkit-autofill:hover,
+.sencha-guest-panel input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #0f172a !important;
+    box-shadow: 0 0 0 1000px #ffffff inset !important;
+}
+
+/*
+ * Preflight Tailwind: `input { color: inherit }` â€” di halaman tamu, inherit bisa naik ke
+ * `body.sencha-guest-body` (teks terang), sementara latar kolom putih â†’ teks samar.
+ * Paksa warna isian di dalam kartu putih (bukan utility semata).
+ */
+.sencha-guest-panel input:not([type='checkbox']):not([type='hidden']):not([type='radio']),
+.sencha-guest-panel textarea,
+.sencha-guest-panel select {
+    color: #020617 !important;
+    -webkit-text-fill-color: #020617 !important;
+    background-color: #ffffff !important;
+    caret-color: #020617 !important;
+    opacity: 1 !important;
+    font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+    font-weight: 500 !important;
+    -webkit-font-smoothing: subpixel-antialiased !important;
+    -moz-osx-font-smoothing: auto !important;
+}
+
+.sencha-guest-panel input::placeholder,
+.sencha-guest-panel textarea::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
 }
 
 .sencha-body ul.text-red-600,
@@ -834,7 +870,7 @@ a.sencha-sidebar-link.is-active {
     color: #fb7185 !important;
 }
 
-/* Halaman Keuangan — layout desktop (selaras tema gelap aplikasi) */
+/* Halaman Keuangan â€” layout desktop (selaras tema gelap aplikasi) */
 .sencha-keuangan-desktop {
     max-width: 72rem;
 }
@@ -1144,7 +1180,7 @@ select.sencha-field-input option[value=""] {
     color: #fda4af;
 }
 
-/* Keuangan — Pendapatan kiri / Belanja kanan (desktop) */
+/* Keuangan â€” Pendapatan kiri / Belanja kanan (desktop) */
 .sencha-flow-card-head {
     display: flex;
     align-items: flex-start;
@@ -1210,7 +1246,7 @@ select.sencha-field-input option[value=""] {
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
 }
 
-/* Dashboard — KPI, aksi cepat, aktivitas */
+/* Dashboard â€” KPI, aksi cepat, aktivitas */
 .sencha-dash-kpi {
     grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
 }
@@ -1565,4 +1601,220 @@ select.sencha-field-input option[value=""] {
 
 .sencha-cat-peer-chip--type-off {
     display: none !important;
+}
+
+/* ── Modal: Kelola Kategori ──────────────────────────────── */
+.sencha-kelola-cat-modal {
+    max-width: 520px;
+    width: 100%;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sencha-kelola-cat-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.sencha-kelola-cat-group {
+    margin-bottom: 0.1rem;
+}
+
+.sencha-kelola-cat-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.4rem;
+    border-radius: 0.45rem;
+    transition: background 0.12s;
+    min-height: 2.25rem;
+}
+
+.sencha-kelola-cat-row:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sencha-kelola-cat-row--sub {
+    padding-left: 2rem;
+}
+
+.sencha-kelola-cat-row--new {
+    background: rgba(52, 211, 153, 0.06);
+}
+
+.sencha-kelola-cat-name {
+    font-size: 0.875rem;
+    color: var(--billing-text);
+    line-height: 1.3;
+}
+
+/* Badge jumlah subkategori (layar 1) */
+.sencha-kelola-sub-badge {
+    font-size: 0.65rem;
+    color: var(--billing-muted);
+    background: rgba(148, 163, 184, 0.12);
+    border-radius: 999px;
+    padding: 0.05rem 0.4rem;
+    line-height: 1.6;
+    flex-shrink: 0;
+}
+
+/* Titik tiga (•••) */
+.sencha-kelola-dotmenu {
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--billing-muted);
+    border-radius: 0.4rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+}
+
+.sencha-kelola-dotmenu:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--billing-text);
+}
+
+/* Tombol kembali (layar 2) */
+.sencha-kelola-back-btn {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--billing-muted);
+    border-radius: 50%;
+    transition: background 0.12s, color 0.12s;
+}
+
+.sencha-kelola-back-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--billing-text);
+}
+
+/* Tombol [+] hijau untuk tambah subkategori */
+.sencha-kelola-add-sub-btn {
+    flex-shrink: 0;
+    width: 2.1rem;
+    height: 2.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(52, 211, 153);
+    border-radius: 50%;
+    transition: background 0.12s;
+}
+
+.sencha-kelola-add-sub-btn:hover {
+    background: rgba(52, 211, 153, 0.12);
+}
+
+/* Tombol [-] merah untuk hapus baris subkategori */
+.sencha-kelola-remove-sub-btn {
+    flex-shrink: 0;
+    width: 2.1rem;
+    height: 2.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(248, 113, 113);
+    border-radius: 50%;
+    transition: background 0.12s;
+}
+
+.sencha-kelola-remove-sub-btn:hover {
+    background: rgba(248, 113, 113, 0.12);
+}
+
+/* Footer aksi di layar 2 */
+.sencha-kelola-detail-footer {
+    display: flex;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--billing-border);
+    flex-wrap: wrap;
+}
+
+.sencha-kelola-footer-btn {
+    flex: 1;
+    min-width: 4.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.45rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.12s, border-color 0.12s;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(148, 163, 184, 0.08);
+    color: var(--billing-text);
+}
+
+.sencha-kelola-footer-btn:hover {
+    background: rgba(148, 163, 184, 0.16);
+}
+
+.sencha-kelola-footer-btn--primary {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: rgba(99, 102, 241, 0.45);
+    color: rgb(199, 210, 254);
+}
+
+.sencha-kelola-footer-btn--primary:hover {
+    background: rgba(99, 102, 241, 0.32);
+}
+
+.sencha-kelola-footer-btn--danger {
+    background: rgba(248, 113, 113, 0.12);
+    border-color: rgba(248, 113, 113, 0.35);
+    color: rgb(252, 165, 165);
+}
+
+.sencha-kelola-footer-btn--danger:hover {
+    background: rgba(248, 113, 113, 0.22);
+}
+
+.sencha-kelola-footer-btn--mute {
+    background: rgba(234, 179, 8, 0.1);
+    border-color: rgba(234, 179, 8, 0.3);
+    color: rgb(253, 224, 71);
+}
+
+.sencha-kelola-footer-btn--mute:hover {
+    background: rgba(234, 179, 8, 0.18);
+}
+
+.sencha-field-input--sm {
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+    font-size: 0.8125rem;
+}
+
+/* Compact chip variant used inside the entri panel */
+.sencha-cat-peer-chip--add {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border-color: rgba(52, 211, 153, 0.3);
+    background: rgba(52, 211, 153, 0.06);
+    font-size: 0.72rem;
+    text-decoration: none;
+    color: rgb(110, 231, 183);
+}
+
+.sencha-cat-peer-chip--add:hover {
+    border-color: rgba(52, 211, 153, 0.55);
+    background: rgba(52, 211, 153, 0.14);
+    color: rgb(167, 243, 208);
 }

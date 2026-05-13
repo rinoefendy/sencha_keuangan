@@ -75,6 +75,255 @@
                 const row = this.accounts.find(x => String(x.id) === String(this.entriTargetAccountId));
                 return row && row.categories_url ? row.categories_url : '#';
             },
+            peersForEntri() {
+                const id = this.entriTargetAccountId;
+                const flow = this.entriFlow;
+                if (!id || !flow || !this.categoriesForJs) return [];
+                const bucket = this.categoriesForJs[id];
+                if (!bucket) return [];
+                return bucket['peer_' + flow] || [];
+            },
+
+            /* ── Kelola Kategori Modal ─────────────────────────── */
+            kelolaCatOpen: false,
+            kelolaCatError: '',
+            /* Layar 1: tambah induk baru */
+            kelolaCatNewName: '',
+            kelolaCatNewLoading: false,
+            /* Layar 2: detail per-induk */
+            kelolaCatDetailId: null,
+            kelolaCatDetailName: '',
+            kelolaCatDetailSubs: [],   /* [{id, name, isNew}] */
+            kelolaCatDetailOrigIds: [],
+            kelolaCatDetailNewSub: '',
+            kelolaCatDetailSaving: false,
+
+            openKelolaKat(prefillName) {
+                this.kelolaCatOpen = true;
+                this.kelolaCatError = '';
+                this.kelolaCatDetailId = null;
+                this.kelolaCatNewName = prefillName || '';
+                this.$nextTick(() => {
+                    const inp = this.$refs.kelolaCatNameInput;
+                    if (inp) inp.focus();
+                });
+            },
+            closeKelolaKat() {
+                this.kelolaCatOpen = false;
+                this.kelolaCatDetailId = null;
+                this.kelolaCatError = '';
+            },
+            kelolaRoots() {
+                const bucket = this.categoriesForJs[this.entriTargetAccountId];
+                if (!bucket) return [];
+                return bucket[this.entriFlow] || [];
+            },
+            openKelolaDetail(root) {
+                this.kelolaCatDetailId = root.id;
+                this.kelolaCatDetailName = root.name;
+                this.kelolaCatDetailSubs = (root.children || []).map(c => ({ id: c.id, name: c.name, isNew: false }));
+                this.kelolaCatDetailOrigIds = (root.children || []).map(c => c.id);
+                this.kelolaCatDetailNewSub = '';
+                this.kelolaCatError = '';
+            },
+            closeKelolaDetail() {
+                this.kelolaCatDetailId = null;
+                this.kelolaCatDetailSubs = [];
+                this.kelolaCatDetailOrigIds = [];
+                this.kelolaCatError = '';
+            },
+            kelolaCatAddSubLocal() {
+                const name = this.kelolaCatDetailNewSub.trim();
+                if (!name) return;
+                this.kelolaCatDetailSubs.push({ id: null, name, isNew: true });
+                this.kelolaCatDetailNewSub = '';
+                this.$nextTick(() => { this.$refs.kelolaCatSubInput?.focus(); });
+            },
+            kelolaCatRemoveSub(idx) {
+                this.kelolaCatDetailSubs.splice(idx, 1);
+            },
+            _csrf() {
+                return document.querySelector('meta[name=csrf-token]')?.content || '';
+            },
+            _catUrl(catId) {
+                const base = this.categorySettingsUrl().replace(/\/$/, '');
+                return catId ? base + '/' + catId : base;
+            },
+            _jsonHeaders() {
+                return { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': this._csrf() };
+            },
+            peerDisclosureUrl() {
+                const u = this.categorySettingsUrl();
+                if (!u || u === '#') return '#';
+                return u.replace(/\/$/, '') + '/peer-disclosure';
+            },
+            peerPoolForFlow() {
+                const bucket = this.categoriesForJs[this.entriTargetAccountId];
+                if (!bucket || !this.entriFlow) return [];
+                return bucket['peer_' + this.entriFlow + '_pool'] || [];
+            },
+            peerCandidatesNotDisclosed() {
+                const pool = this.peerPoolForFlow();
+                const shown = this.peersForEntri();
+                const sk = new Set(shown.map(s => String(s).toLowerCase().trim()));
+                return pool.filter(n => !sk.has(String(n).toLowerCase().trim()));
+            },
+            stripPeerNameFromClientState(name) {
+                const k = String(name).toLowerCase().trim();
+                const bucket = this.categoriesForJs[this.entriTargetAccountId];
+                if (!bucket) return;
+                const f = this.entriFlow;
+                const pk = 'peer_' + f + '_pool';
+                const sk = 'peer_' + f;
+                if (bucket[pk]) bucket[pk] = bucket[pk].filter(n => String(n).toLowerCase().trim() !== k);
+                if (bucket[sk]) bucket[sk] = bucket[sk].filter(n => String(n).toLowerCase().trim() !== k);
+            },
+            async kelolaPeerReveal(name) {
+                this.kelolaCatError = '';
+                try {
+                    const res = await fetch(this.peerDisclosureUrl(), {
+                        method: 'POST',
+                        headers: this._jsonHeaders(),
+                        body: JSON.stringify({ type: this.entriFlow, peer_name: name }),
+                    });
+                    const d = await res.json();
+                    if (!d.ok) {
+                        this.kelolaCatError = d.message || 'Gagal menampilkan saran.';
+                        return;
+                    }
+                    const canon = d.peer_name || name;
+                    const bucket = this.categoriesForJs[this.entriTargetAccountId];
+                    const key = 'peer_' + this.entriFlow;
+                    if (!bucket[key]) bucket[key] = [];
+                    const nk = String(canon).toLowerCase().trim();
+                    if (!bucket[key].some(x => String(x).toLowerCase().trim() === nk)) bucket[key].push(canon);
+                } catch { this.kelolaCatError = 'Terjadi kesalahan jaringan.'; }
+            },
+            async kelolaPeerHideSaran(name) {
+                this.kelolaCatError = '';
+                try {
+                    const res = await fetch(this.peerDisclosureUrl(), {
+                        method: 'DELETE',
+                        headers: this._jsonHeaders(),
+                        body: JSON.stringify({ type: this.entriFlow, peer_name: name }),
+                    });
+                    const d = await res.json();
+                    if (!d.ok) {
+                        this.kelolaCatError = d.message || 'Gagal.';
+                        return;
+                    }
+                    const bucket = this.categoriesForJs[this.entriTargetAccountId];
+                    const key = 'peer_' + this.entriFlow;
+                    const nk = String(name).toLowerCase().trim();
+                    if (bucket[key]) bucket[key] = bucket[key].filter(x => String(x).toLowerCase().trim() !== nk);
+                } catch { this.kelolaCatError = 'Terjadi kesalahan jaringan.'; }
+            },
+
+            /* Tambah induk baru (layar 1) */
+            async kelolaCatAddParent() {
+                const name = this.kelolaCatNewName.trim();
+                if (!name || this.kelolaCatNewLoading) return;
+                this.kelolaCatNewLoading = true;
+                this.kelolaCatError = '';
+                try {
+                    const res = await fetch(this._catUrl(null), {
+                        method: 'POST',
+                        headers: this._jsonHeaders(),
+                        body: JSON.stringify({ name, type: this.entriFlow, parent_id: null, sort_order: 0 }),
+                    });
+                    const data = await res.json();
+                    if (data.ok) {
+                        this.categoriesForJs[this.entriTargetAccountId][this.entriFlow].push({ id: data.category.id, name: data.category.name, children: [] });
+                        this.stripPeerNameFromClientState(data.category.name);
+                        this.kelolaCatNewName = '';
+                        this.$nextTick(() => { this.$refs.kelolaCatNameInput?.focus(); });
+                    } else {
+                        this.kelolaCatError = data.message || 'Gagal menambahkan.';
+                    }
+                } catch { this.kelolaCatError = 'Terjadi kesalahan jaringan.'; }
+                this.kelolaCatNewLoading = false;
+            },
+
+            /* Simpan semua perubahan di detail (nama + subs) */
+            async kelolaCatSaveDetail() {
+                if (this.kelolaCatDetailSaving) return;
+                this.kelolaCatDetailSaving = true;
+                this.kelolaCatError = '';
+                const parentId = this.kelolaCatDetailId;
+                const bucket = this.categoriesForJs[this.entriTargetAccountId];
+                const root = bucket[this.entriFlow].find(r => r.id === parentId);
+                try {
+                    /* 1. Ubah nama induk jika berubah */
+                    const newName = this.kelolaCatDetailName.trim();
+                    if (root && root.name !== newName) {
+                        const r = await fetch(this._catUrl(parentId), { method: 'PATCH', headers: this._jsonHeaders(), body: JSON.stringify({ name: newName }) });
+                        const d = await r.json();
+                        if (!d.ok) throw new Error(d.message || 'Gagal menyimpan nama.');
+                        if (root) root.name = newName;
+                    }
+                    /* 2. Hapus sub yang dihilangkan dari daftar */
+                    const keepIds = this.kelolaCatDetailSubs.filter(s => !s.isNew).map(s => s.id);
+                    for (const id of this.kelolaCatDetailOrigIds) {
+                        if (!keepIds.includes(id)) {
+                            const r = await fetch(this._catUrl(id), { method: 'DELETE', headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': this._csrf() } });
+                            const d = await r.json();
+                            if (!d.ok) throw new Error(d.message || 'Gagal menghapus subkategori.');
+                            if (this.entriChildId === id) this.entriChildId = '';
+                        }
+                    }
+                    /* 3. Tambah sub baru */
+                    for (const sub of this.kelolaCatDetailSubs.filter(s => s.isNew)) {
+                        const r = await fetch(this._catUrl(null), { method: 'POST', headers: this._jsonHeaders(), body: JSON.stringify({ name: sub.name, type: this.entriFlow, parent_id: parentId, sort_order: 0 }) });
+                        const d = await r.json();
+                        if (!d.ok) throw new Error(d.message || 'Gagal menambah subkategori.');
+                        sub.id = d.category.id;
+                        sub.isNew = false;
+                    }
+                    /* 4. Update state lokal */
+                    if (root) root.children = this.kelolaCatDetailSubs.map(s => ({ id: s.id, name: s.name }));
+                    this.closeKelolaDetail();
+                } catch (e) { this.kelolaCatError = e.message || 'Terjadi kesalahan.'; }
+                this.kelolaCatDetailSaving = false;
+            },
+
+            /* Hapus induk beserta semua subnya */
+            async kelolaCatDeleteParent() {
+                this.kelolaCatError = '';
+                const parentId = this.kelolaCatDetailId;
+                const bucket = this.categoriesForJs[this.entriTargetAccountId];
+                try {
+                    /* Hapus semua sub yang ada di DB terlebih dahulu */
+                    for (const id of this.kelolaCatDetailOrigIds) {
+                        const r = await fetch(this._catUrl(id), { method: 'DELETE', headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': this._csrf() } });
+                        const d = await r.json();
+                        if (!d.ok) throw new Error(d.message || 'Gagal menghapus subkategori.');
+                    }
+                    const r = await fetch(this._catUrl(parentId), { method: 'DELETE', headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': this._csrf() } });
+                    const d = await r.json();
+                    if (!d.ok) throw new Error(d.message || 'Gagal menghapus kategori.');
+                    bucket[this.entriFlow] = bucket[this.entriFlow].filter(r => r.id !== parentId);
+                    if (this.entriParentId === parentId) { this.entriParentId = ''; this.entriChildId = ''; }
+                    this.closeKelolaDetail();
+                } catch (e) { this.kelolaCatError = e.message || 'Terjadi kesalahan.'; }
+            },
+
+            /* Sembunyikan induk */
+            async kelolaCatHideParent() {
+                this.kelolaCatError = '';
+                const parentId = this.kelolaCatDetailId;
+                try {
+                    const r = await fetch(this._catUrl(parentId), { method: 'PATCH', headers: this._jsonHeaders(), body: JSON.stringify({ is_active: false }) });
+                    const d = await r.json();
+                    if (d.ok) {
+                        const bucket = this.categoriesForJs[this.entriTargetAccountId];
+                        bucket[this.entriFlow] = bucket[this.entriFlow].filter(r => r.id !== parentId);
+                        if (this.entriParentId === parentId) { this.entriParentId = ''; this.entriChildId = ''; }
+                        this.closeKelolaDetail();
+                    } else {
+                        this.kelolaCatError = d.message || 'Gagal menyembunyikan.';
+                    }
+                } catch { this.kelolaCatError = 'Terjadi kesalahan jaringan.'; }
+            },
             entriTitle() {
                 if (!this.entriFlow || !this.entriTargetAccountName) return '';
                 const t = this.entriFlow === 'in' ? 'Pemasukan' : 'Pengeluaran';

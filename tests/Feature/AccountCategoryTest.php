@@ -189,4 +189,74 @@ class AccountCategoryTest extends TestCase
         $response->assertOk();
         $response->assertDontSee('data-peer-name="Hantu"', false);
     }
+
+    public function test_peer_disclosure_json_store_and_destroy(): void
+    {
+        $user = User::factory()->create();
+        $other = Account::query()->create([
+            'code' => 'PD1',
+            'name' => 'Sumber',
+            'is_active' => true,
+        ]);
+        $mine = Account::query()->create([
+            'code' => 'PD2',
+            'name' => 'Tujuan',
+            'is_active' => true,
+        ]);
+
+        Category::query()->create([
+            'account_id' => $other->id,
+            'parent_id' => null,
+            'type' => Category::TYPE_OUT,
+            'name' => 'Admin Bank',
+            'sort_order' => 0,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($user)
+            ->postJson(route('pengaturan.akun.categories.peer-disclosure.store', $mine, absolute: false), [
+                'type' => Category::TYPE_OUT,
+                'peer_name' => 'admin bank',
+            ])
+            ->assertOk()
+            ->assertJson(['ok' => true, 'peer_name' => 'Admin Bank']);
+
+        $this->assertDatabaseHas('account_category_peer_disclosures', [
+            'account_id' => $mine->id,
+            'type' => Category::TYPE_OUT,
+            'peer_key' => 'admin bank',
+        ]);
+
+        $this->actingAs($user)
+            ->deleteJson(route('pengaturan.akun.categories.peer-disclosure.destroy', $mine, absolute: false), [
+                'type' => Category::TYPE_OUT,
+                'peer_name' => 'Admin Bank',
+            ])
+            ->assertOk()
+            ->assertJson(['ok' => true]);
+
+        $this->assertDatabaseMissing('account_category_peer_disclosures', [
+            'account_id' => $mine->id,
+            'type' => Category::TYPE_OUT,
+            'peer_key' => 'admin bank',
+        ]);
+    }
+
+    public function test_peer_disclosure_rejects_name_not_in_candidate_pool(): void
+    {
+        $user = User::factory()->create();
+        $mine = Account::query()->create([
+            'code' => 'PD3',
+            'name' => 'Solo',
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($user)
+            ->postJson(route('pengaturan.akun.categories.peer-disclosure.store', $mine, absolute: false), [
+                'type' => Category::TYPE_IN,
+                'peer_name' => 'Tidak Ada',
+            ])
+            ->assertStatus(422)
+            ->assertJson(['ok' => false]);
+    }
 }

@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Account;
+use App\Models\AccountCategoryPeerDisclosure;
 use App\Models\Category;
+use App\Support\CategoryPeerCatalog;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -137,7 +139,7 @@ class DashboardController extends Controller
 
     /**
      * @param  \Illuminate\Database\Eloquent\Collection<int, Account>  $accounts
-     * @return array<string, array{in: list<array{id: string, name: string, children: list<array{id: string, name: string}>}>, out: list<array{id: string, name: string, children: list<array{id: string, name: string}>}>}>
+     * @return array<string, array<string, mixed>>
      */
     private function categoriesForJs(Collection $accounts): array
     {
@@ -153,12 +155,56 @@ class DashboardController extends Controller
             ->orderBy('name')
             ->get(['id', 'account_id', 'parent_id', 'type', 'name']);
 
+        $pools = CategoryPeerCatalog::peerPoolsByAccount($accounts);
+
+        $disclosures = AccountCategoryPeerDisclosure::query()
+            ->whereIn('account_id', $ids)
+            ->get(['account_id', 'type', 'peer_name', 'peer_key']);
+
+        $discKeysByAccount = [];
+        foreach ($disclosures as $d) {
+            $aid = (string) $d->account_id;
+            if (! isset($discKeysByAccount[$aid])) {
+                $discKeysByAccount[$aid] = ['in' => [], 'out' => []];
+            }
+            $flow = $d->type === Category::TYPE_IN ? 'in' : 'out';
+            $discKeysByAccount[$aid][$flow][$d->peer_key] = $d->peer_name;
+        }
+
         $out = [];
         foreach ($accounts as $account) {
             $aid = (string) $account->id;
+            $localIn = $this->categoryRootsForAccount($rows, (int) $account->id, Category::TYPE_IN);
+            $localOut = $this->categoryRootsForAccount($rows, (int) $account->id, Category::TYPE_OUT);
+
+            $poolIn = $pools[$aid]['in'] ?? [];
+            $poolOut = $pools[$aid]['out'] ?? [];
+
+            $mapIn = $discKeysByAccount[$aid]['in'] ?? [];
+            $mapOut = $discKeysByAccount[$aid]['out'] ?? [];
+
+            $peerIn = [];
+            foreach ($poolIn as $n) {
+                $k = CategoryPeerCatalog::peerKey($n);
+                if (isset($mapIn[$k])) {
+                    $peerIn[] = $mapIn[$k];
+                }
+            }
+            $peerOut = [];
+            foreach ($poolOut as $n) {
+                $k = CategoryPeerCatalog::peerKey($n);
+                if (isset($mapOut[$k])) {
+                    $peerOut[] = $mapOut[$k];
+                }
+            }
+
             $out[$aid] = [
-                'in' => $this->categoryRootsForAccount($rows, (int) $account->id, Category::TYPE_IN),
-                'out' => $this->categoryRootsForAccount($rows, (int) $account->id, Category::TYPE_OUT),
+                'in' => $localIn,
+                'out' => $localOut,
+                'peer_in' => $peerIn,
+                'peer_out' => $peerOut,
+                'peer_in_pool' => $poolIn,
+                'peer_out_pool' => $poolOut,
             ];
         }
 
